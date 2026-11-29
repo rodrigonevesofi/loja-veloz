@@ -2,7 +2,7 @@
 # Build a partir da RAIZ do repositório:  docker build -f services/pedidos/Dockerfile .
 
 # ---------- estágio 1: dependências (tem pip/compiladores; não vai para produção) ----------
-FROM python:3.13-slim-bookworm AS builder
+FROM python:3.15-slim-bookworm AS builder
 ENV PIP_DISABLE_PIP_VERSION_CHECK=1 PYTHONDONTWRITEBYTECODE=1
 RUN python -m venv /opt/venv
 ENV PATH=/opt/venv/bin:$PATH
@@ -15,7 +15,7 @@ RUN --mount=type=cache,target=/root/.cache/pip \
  && pip uninstall -y pip
 
 # ---------- estágio 2: runtime enxuto, sem pip/setuptools, usuário não-root ----------
-FROM python:3.13-slim-bookworm AS runtime
+FROM python:3.15-slim-bookworm AS runtime
 ARG APP_VERSION=dev
 ARG VCS_REF=unknown
 LABEL org.opencontainers.image.title="loja-veloz-pedidos" \
